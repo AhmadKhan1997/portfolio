@@ -1,0 +1,15 @@
+import FadeInSection from "./FadeInSection";
+
+export default function About() {
+  return (
+    <section id="about" className="max-w-5xl mx-auto px-6 py-20">
+      <FadeInSection>
+        <p className="text-sm font-medium text-blue-600 mb-2">About</p>
+        <h2 className="text-2xl font-semibold text-slate-900 mb-4">A bit about me</h2>
+        <p className="text-slate-500 leading-relaxed max-w-2xl">
+          {"Software engineer with 4+ years of experience building backend systems and full-stack applications. This includes an internal logistics software that replaced a paid SaaS tool across two companies, several REST APIs and automation tools, and more recently, Django-based backend systems. I'm currently completing an MSc in Advanced Computer Science at Cardiff University, researching agentic RAG systems. Outside of code, I follow and love to watch Formula 1 and enjoy competitive multiplayer games."}
+        </p>
+      </FadeInSection>
+    </section>
+  );
+}
