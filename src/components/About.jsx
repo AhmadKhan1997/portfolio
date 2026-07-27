@@ -7,7 +7,14 @@ export default function About() {
         <p className="text-sm font-medium text-blue-600 mb-2">About</p>
         <h2 className="text-2xl font-semibold text-slate-900 mb-4">A bit about me</h2>
         <p className="text-slate-500 leading-relaxed max-w-2xl">
-          {"Software engineer with 4+ years of experience building backend systems and full-stack applications. This includes an internal logistics software that replaced a paid SaaS tool across two companies, several REST APIs and automation tools, and more recently, Django-based backend systems. I'm currently completing an MSc in Advanced Computer Science at Cardiff University, researching agentic RAG systems. Outside of code, I follow and love to watch Formula 1 and enjoy competitive multiplayer games."}
+          Software engineer with 4+ years of experience building production applications
+          in both Python (Django) and Java (Spring Boot), for clients across
+          fintech, e-commerce, and logistics. This includes an internal logistics platform
+          that replaced a paid SaaS tool across two companies, several REST APIs and
+          automation tools, and production SaaS applications supporting 100-200+ users.
+          I'm currently completing an MSc in Advanced Computer Science at Cardiff University,
+          researching agentic RAG systems. Outside of code, I follow Formula 1 strategy and
+          enjoy competitive multiplayer games.
         </p>
       </FadeInSection>
     </section>

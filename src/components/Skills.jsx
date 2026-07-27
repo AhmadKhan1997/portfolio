@@ -1,4 +1,4 @@
-import { Code2, Server, Database, Brain, Cpu, Wrench } from "lucide-react";
+import { Code2, Server, Layout, Database, Brain, Cpu, Wrench } from "lucide-react";
 import { SKILLS } from "../data/content";
 import FadeInSection from "./FadeInSection";
 
@@ -7,6 +7,7 @@ import FadeInSection from "./FadeInSection";
 const CATEGORY_ICONS = {
   "Languages": Code2,
   "Backend": Server,
+  "Frontend": Layout,
   "Databases": Database,
   "AI & Computer Vision": Brain,
   "Robotics & Embedded": Cpu,
