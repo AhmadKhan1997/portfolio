@@ -2,7 +2,7 @@ export const PROJECTS = [
   {
     id: 1,
     name: "Bank Ticket Management System",
-    description: "Real-time queue management system with live WebSocket sync, JWT auth with RBAC, and Google Cloud Text-to-Speech announcements. Fully containerized with Docker, and deployed live.",
+    description: "Real-time queue management system with live WebSocket sync, JWT auth with RBAC, and Google Cloud Text-to-Speech announcements. Solo-built, fully containerized with Docker, and deployed live.",
     tags: ["Django", "React", "Redis", "PostgreSQL", "WebSockets", "Docker"],
     category: "web",
     liveUrl: "https://bank-ticket-management-system.vercel.app",
@@ -69,9 +69,10 @@ export const EXPERIENCE = [
     period: "Jul 2024 – Aug 2025",
     location: "Karachi, Pakistan",
     points: [
-      "Delivered 5 production SaaS applications for international clients across fintech, e-commerce, and enterprise, working in both Python/Django and Java/Spring Boot depending on project needs.",
-      "Built and maintained backend infrastructure for 3 Django-based applications, including one large-scale deployment supporting 100-200+ users, and 2 Java/Spring Boot applications of similar scale.",
-      "Developed frontends in React (Django projects) and Angular (Java projects), including updating legacy Angular code and building new interfaces from design through implementation.",
+      "Delivered 5 production SaaS applications for clients across fintech, e-commerce, and enterprise, working in both Python/Django and Java/Spring Boot depending on project needs.",
+      "Built and maintained backend infrastructure for 3 Django-based applications, including one large-scale deployment supporting 100-200+ users, and 2 Java/Spring Boot applications of similar scale, using Hibernate, Spring Security, OAuth2, and Maven.",
+      "Managed and extended GraphQL APIs on the fintech project alongside REST APIs elsewhere, and gained familiarity with big data tools (Kafka, Spark, Databricks, Snowflake) through exposure to the fintech project's data architecture.",
+      "Developed frontends in React (Django/Java projects) and Angular (Java projects), including updating legacy Angular code and building new interfaces from design through implementation.",
       "Designed 15+ REST APIs, reduced data retrieval time by 10%, and held structured client review meetings to gather requirements and refine deliverables.",
     ],
   },
@@ -102,7 +103,8 @@ export const EXPERIENCE = [
 
 export const SKILLS = [
   { category: "Languages", items: ["Python", "Java", "JavaScript", "TypeScript", "SQL", "C++"] },
-  { category: "Backend", items: ["Django", "DRF", "Spring Boot", "Hibernate", "Spring Security", "REST APIs"] },
+  { category: "Backend", items: ["Django", "DRF", "Spring Boot", "Hibernate", "Spring Security", "OAuth2", "GraphQL", "Maven", "REST APIs"] },
+  { category: "Big Data (Familiarity)", items: ["Kafka", "Spark", "Databricks", "Snowflake"] },
   { category: "Frontend", items: ["React", "Angular", "HTML5/CSS3"] },
   { category: "Databases", items: ["PostgreSQL", "MySQL", "MongoDB", "Redis", "Qdrant"] },
   { category: "AI & Computer Vision", items: ["RAG", "LLM Orchestration", "LlamaIndex", "OpenCV"] },
