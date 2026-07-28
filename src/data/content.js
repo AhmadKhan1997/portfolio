@@ -55,7 +55,7 @@ export const PROJECTS = [
     description: "A browser-based arcade game with progressive difficulty, escalating scoring, and a persistent high score. Built with a config-driven difficulty curve and object-oriented entity design (Player/Vehicle) sharing a consistent update/draw interface, no external frameworks.",
     tags: ["JavaScript", "HTML5 Canvas", "OOP"],
     category: "game",
-    liveUrl: "https://your-frog-game-url.vercel.app",
+    liveUrl: "https://cross-the-road-game-javascript.vercel.app/",
     codeUrl: "https://github.com/AhmadKhan1997/cross-the-road-frog",
     featured: false,
   },
