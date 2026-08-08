@@ -1,67 +1,112 @@
-import { Mail, Download, MapPin, ChevronDown } from "lucide-react";
-import { SiGithub } from "react-icons/si";
-import { FaLinkedin } from "react-icons/fa";
-import { PERSONAL_INFO } from "../data/content";
+import { useState, useEffect } from "react";
+import { motion } from "framer-motion";
+import { heroData } from "../data/content.js";
 
-export default function Hero({ onScrollToAbout }) {
+function Hero() {
+  const [roleIndex, setRoleIndex] = useState(0);
+  const [displayText, setDisplayText] = useState("");
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    const currentRole = heroData.roles[roleIndex];
+    let timeout;
+
+    if (!isDeleting && displayText.length < currentRole.length) {
+      timeout = setTimeout(() => {
+        setDisplayText(currentRole.slice(0, displayText.length + 1));
+      }, 80);
+    } else if (!isDeleting && displayText.length === currentRole.length) {
+      timeout = setTimeout(() => {
+        setIsDeleting(true);
+      }, 1200);
+    } else if (isDeleting && displayText.length > 0) {
+      timeout = setTimeout(() => {
+        setDisplayText(currentRole.slice(0, displayText.length - 1));
+      }, 40);
+    } else if (isDeleting && displayText.length === 0) {
+      setIsDeleting(false);
+      if (roleIndex === heroData.roles.length - 1) {
+        setRoleIndex(0);
+      } else {
+        setRoleIndex(roleIndex + 1);
+      }
+    }
+
+    return () => {
+      clearTimeout(timeout);
+    };
+  }, [displayText, isDeleting, roleIndex]);
+
   return (
-    <section className="relative">
-      <div className="max-w-5xl mx-auto px-6 pt-24 pb-20">
-        <div className="flex items-center gap-5 mb-6">
-          <img
-            src="/headshot.jpg"
-            alt={PERSONAL_INFO.name}
-            className="w-20 h-20 rounded-full object-cover border border-slate-200"
-          />
-          <div>
-            <p className="text-sm font-medium text-blue-600 mb-1">Hello, I'm</p>
-            <h1 className="text-3xl sm:text-4xl font-semibold text-slate-900 tracking-tight">
-              {PERSONAL_INFO.name}
-            </h1>
-          </div>
-        </div>
+    <section
+      id="hero"
+      className="min-h-screen flex flex-col md:flex-row items-center justify-between gap-12 px-8 md:px-20"
+    >
+      <div className="flex flex-col items-start">
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="text-blue-600 dark:text-blue-400 text-lg mb-2"
+        >
+          Hello, I'm
+        </motion.p>
 
-        <p className="text-lg text-slate-500 max-w-xl mb-8">
-          {PERSONAL_INFO.tagline}
-        </p>
+        <motion.h1
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="text-4xl md:text-6xl font-bold text-slate-900 dark:text-white mb-4"
+        >
+          {heroData.name}
+        </motion.h1>
 
-        <div className="flex flex-wrap items-center gap-3 mb-8">
-          <a
-            href="/Muhammad_Ahmad_Khan_CV.pdf"
-            download
-            className="flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white px-5 py-2.5 rounded-lg text-sm font-medium transition-colors"
-          >
-            <Download className="w-4 h-4" />
+        <motion.h2
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.4 }}
+          className="text-2xl md:text-3xl text-slate-600 dark:text-slate-300 h-10"
+        >
+          {displayText}
+          <span className="animate-pulse">|</span>
+        </motion.h2>
+
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.6 }}
+          className="text-slate-500 dark:text-slate-400 mt-4 max-w-xl"
+        >
+          {heroData.tagline}
+        </motion.p>
+
+        <motion.a
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.8 }}
+            href="/cv.pdf"
+            download="Muhammad_Ahmad_Khan_CV.pdf"
+            className="mt-8 px-6 py-3 bg-blue-500 hover:bg-blue-600 rounded-lg text-white font-medium transition-colors duration-300 inline-flex items-center gap-2"
+            >
             Download CV
-          </a>
-          <a
-            href={PERSONAL_INFO.githubUrl}
-            className="flex items-center gap-2 border border-slate-200 hover:bg-slate-50 text-slate-700 px-5 py-2.5 rounded-lg text-sm font-medium transition-colors"
-          >
-            <SiGithub className="w-4 h-4" />
-            GitHub
-          </a>
-          <a
-            href={PERSONAL_INFO.linkedinUrl}
-            className="flex items-center gap-2 border border-slate-200 hover:bg-slate-50 text-slate-700 px-5 py-2.5 rounded-lg text-sm font-medium transition-colors"
-          >
-            <FaLinkedin className="w-4 h-4" />
-            LinkedIn
-          </a>
-        </div>
-
-        <div className="flex items-center gap-2 text-sm text-slate-400">
-          <MapPin className="w-4 h-4" />
-          {PERSONAL_INFO.location}
-        </div>
+        </motion.a>
       </div>
 
-      <button
-        onClick={onScrollToAbout}
-        className="absolute bottom-6 left-1/2 -translate-x-1/2 text-slate-300 hover:text-slate-500 transition-colors"
+      <motion.div
+        initial={{ opacity: 0, scale: 0.9 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.7, delay: 0.3 }}
+        className="relative shrink-0"
       >
-        <ChevronDown className="w-6 h-6" />
-      </button>
+        <div className="absolute inset-0 bg-blue-500/20 rounded-full blur-2xl" />
+        <img
+          src="/profile.jpg"
+          alt="Muhammad Ahmad Khan"
+          className="relative w-48 h-48 md:w-64 md:h-64 object-cover rounded-full border-4 border-blue-500/40"
+        />
+      </motion.div>
     </section>
   );
 }
+
+export default Hero;

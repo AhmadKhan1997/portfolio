@@ -1,67 +1,44 @@
-import { useState, useEffect } from "react";
+import { motion } from "framer-motion";
+import ThemeToggle from "./ThemeToggle.jsx";
 
-const NAV_SECTIONS = ["About", "Projects", "Experience", "Skills", "Contact"];
-
-export default function Navbar() {
-  const [activeSection, setActiveSection] = useState("About");
-
-  useEffect(function () {
-    const observer = new IntersectionObserver(
-      function (entries) {
-        for (let i = 0; i < entries.length; i++) {
-          if (entries[i].isIntersecting === true) {
-            const sectionId = entries[i].target.id;
-            for (let j = 0; j < NAV_SECTIONS.length; j++) {
-              if (NAV_SECTIONS[j].toLowerCase() === sectionId) {
-                setActiveSection(NAV_SECTIONS[j]);
-              }
-            }
-          }
-        }
-      },
-      { rootMargin: "-40% 0px -50% 0px" }
-    );
-
-    for (let i = 0; i < NAV_SECTIONS.length; i++) {
-      const element = document.getElementById(NAV_SECTIONS[i].toLowerCase());
-      if (element !== null) {
-        observer.observe(element);
-      }
-    }
-
-    return function cleanup() {
-      observer.disconnect();
-    };
-  }, []);
-
-  function scrollToSection(sectionName) {
-    const element = document.getElementById(sectionName.toLowerCase());
-    if (element !== null) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
-    setActiveSection(sectionName);
-  }
+function Navbar() {
+  const links = ["About", "Experience", "Projects", "Contact"];
 
   return (
-    <nav className="sticky top-0 z-50 bg-white/80 backdrop-blur-sm border-b border-slate-100">
-      <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
-        <span className="font-semibold text-slate-800">Ahmad Khan</span>
-        <div className="hidden sm:flex items-center gap-6">
-          {NAV_SECTIONS.map((section) => {
-            let linkClass = "text-sm transition-colors ";
-            if (activeSection === section) {
-              linkClass = linkClass + "text-blue-600 font-medium";
-            } else {
-              linkClass = linkClass + "text-slate-500 hover:text-slate-800";
-            }
-            return (
-              <button key={section} onClick={() => scrollToSection(section)} className={linkClass}>
-                {section}
-              </button>
-            );
-          })}
-        </div>
+    <motion.nav
+      initial={{ y: -40, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.6 }}
+      className="fixed top-0 w-full flex justify-between items-center px-8 py-4 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md z-50 border-b border-slate-200 dark:border-slate-800"
+    >
+      <span className="text-lg font-semibold text-blue-600 dark:text-blue-400">
+        AK
+      </span>
+
+      <ul className="flex gap-6">
+        {links.map((link) => {
+          return (
+            <li key={link}>
+              <a
+                href={`#${link.toLowerCase()}`}
+                className="text-sm text-slate-600 dark:text-slate-300 hover:text-blue-500 dark:hover:text-blue-400 transition-colors duration-300"
+              >
+                {link}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+
+      <div className="flex items-center gap-4">
+        <span className="hidden md:flex items-center gap-1 text-xs text-slate-500 dark:text-slate-500 border border-slate-300 dark:border-slate-700 rounded-md px-2 py-1">
+          <kbd className="font-sans">⌘</kbd>
+          <kbd className="font-sans">K</kbd>
+        </span>
+        <ThemeToggle />
       </div>
-    </nav>
+    </motion.nav>
   );
 }
+
+export default Navbar;

@@ -1,44 +1,74 @@
-import { Briefcase } from "lucide-react";
-import { EXPERIENCE } from "../data/content";
-import FadeInSection from "./FadeInSection";
+import { useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { experienceData } from "../data/content.js";
 
-export default function Experience() {
+function Experience() {
+  const containerRef = useRef(null);
+
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start 0.75", "end 0.4"],
+  });
+
+  const lineHeight = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
+
   return (
-    <section id="experience" className="max-w-5xl mx-auto px-6 py-20 border-t border-slate-100">
-      <FadeInSection>
-        <p className="text-sm font-medium text-blue-600 mb-2">Experience</p>
-        <h2 className="text-2xl font-semibold text-slate-900 mb-8">Where I've worked</h2>
-      </FadeInSection>
+    <section id="experience" className="px-8 md:px-20 py-24">
+      <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-16">
+        Experience
+      </h2>
 
-      <div className="space-y-4">
-        {EXPERIENCE.map((job) => (
-          <FadeInSection key={job.id}>
-            <div className="border border-slate-200 rounded-xl p-6 hover:border-slate-300 hover:shadow-sm transition-all">
-              <div className="grid sm:grid-cols-4 gap-2 sm:gap-6">
-                <div className="sm:col-span-1">
-                  <p className="text-sm text-slate-400">{job.period}</p>
-                  <p className="text-xs text-slate-300 mt-0.5">{job.location}</p>
-                </div>
-                <div className="sm:col-span-3">
-                  <div className="flex items-center gap-2 mb-1">
-                    <Briefcase className="w-4 h-4 text-blue-600" />
-                    <h3 className="font-semibold text-slate-800">{job.role}</h3>
-                  </div>
-                  <p className="text-sm text-blue-600 mb-2">{job.company}</p>
-                  <ul className="space-y-1.5">
-                    {job.points.map((point, index) => (
-                      <li key={index} className="text-sm text-slate-500 leading-relaxed flex gap-2">
-                        <span className="text-slate-300 mt-1.5">•</span>
-                        <span>{point}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </FadeInSection>
-        ))}
+      <div ref={containerRef} className="relative">
+        <motion.div
+          style={{ height: lineHeight }}
+          className="absolute left-[7px] top-0 w-[2px] bg-blue-500 origin-top"
+        />
+
+        <div className="flex flex-col gap-24">
+          {experienceData.map((job) => {
+            return <TimelinePoint key={job.id} job={job} />;
+          })}
+        </div>
       </div>
     </section>
   );
 }
+
+function TimelinePoint({ job }) {
+  const pointRef = useRef(null);
+
+  const { scrollYProgress } = useScroll({
+    target: pointRef,
+    offset: ["start 0.75", "start 0.5"],
+  });
+
+  const dotScale = useTransform(scrollYProgress, [0, 1], [0, 1]);
+  const dotOpacity = useTransform(scrollYProgress, [0, 0.3], [0, 1]);
+  const textOpacity = useTransform(scrollYProgress, [0.3, 1], [0, 1]);
+  const textY = useTransform(scrollYProgress, [0.3, 1], [20, 0]);
+
+  return (
+    <div ref={pointRef} className="relative pl-10">
+      <motion.div
+        style={{ scale: dotScale, opacity: dotOpacity }}
+        className="absolute left-0 top-1 w-4 h-4 rounded-full bg-blue-500 shadow-[0_0_12px_rgba(59,130,246,0.8)]"
+      />
+
+      <motion.div style={{ opacity: textOpacity, y: textY }}>
+        <h3 className="text-xl font-semibold text-slate-900 dark:text-white">
+          {job.role} — {job.company}
+        </h3>
+        <p className="text-sm text-slate-500 dark:text-slate-400 mb-3">
+          {job.duration}
+        </p>
+        <ul className="list-disc list-inside text-slate-600 dark:text-slate-300 space-y-1">
+          {job.points.map((point, pointIndex) => {
+            return <li key={pointIndex}>{point}</li>;
+          })}
+        </ul>
+      </motion.div>
+    </div>
+  );
+}
+
+export default Experience;

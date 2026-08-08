@@ -1,30 +1,25 @@
-import Navbar from "./components/Navbar";
-import Hero from "./components/Hero";
-import About from "./components/About";
-import Projects from "./components/Projects";
-import Experience from "./components/Experience";
-import Skills from "./components/Skills";
-import Contact from "./components/Contact";
+import Navbar from "./components/Navbar.jsx";
+import Hero from "./components/Hero.jsx";
+import About from "./components/About.jsx";
+import Experience from "./components/Experience.jsx";
+import Projects from "./components/Projects.jsx";
+import Contact from "./components/Contact.jsx";
+import Footer from "./components/Footer.jsx";
+import CommandPalette from "./components/CommandPalette.jsx";
+import GameButton from "./components/GameButton.jsx";
 
 function App() {
-  function scrollToAbout() {
-    const element = document.getElementById("about");
-    if (element !== null) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
-  }
-
   return (
-    <div className="min-h-screen bg-white font-sans text-slate-800">
+    <div className="bg-slate-50 dark:bg-slate-950 min-h-screen transition-colors duration-300">
+      <CommandPalette />
       <Navbar />
-      <Hero onScrollToAbout={scrollToAbout} />
+      <Hero />
       <About />
-      <Projects />
       <Experience />
-      <Skills />
+      <Projects />
       <Contact />
-      <footer className="border-t border-slate-100 py-8">
-      </footer>
+      <Footer />
+      <GameButton />
     </div>
   );
 }

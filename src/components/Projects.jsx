@@ -1,78 +1,58 @@
-import { ExternalLink, Globe, Cpu, Gamepad2, Brain, Code2 } from "lucide-react";
-import { SiGithub } from "react-icons/si";
-import { PROJECTS } from "../data/content";
-import FadeInSection from "./FadeInSection";
+import { motion } from "framer-motion";
+import { projectsData } from "../data/content.js";
 
-// Maps a project's "category" field to an icon shown on its card.
-// Falls back to Code2 if a project doesn't set one.
-const CATEGORY_ICONS = {
-  web: Globe,
-  hardware: Cpu,
-  game: Gamepad2,
-  ai: Brain,
-};
-
-export default function Projects() {
+function Projects() {
   return (
-    <section id="projects" className="max-w-5xl mx-auto px-6 py-24 border-t border-slate-100">
-      <FadeInSection>
-        <p className="text-sm font-medium text-blue-600 mb-2">Projects</p>
-        <h2 className="text-2xl font-semibold text-slate-900 mb-10">Things I've built</h2>
-      </FadeInSection>
+    <section id="projects" className="px-8 md:px-20 py-24">
+      <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-10">
+        My Projects
+      </h2>
 
-      <div className="grid sm:grid-cols-2 gap-5">
-        {PROJECTS.map((project) => {
-          let cardClass = "border border-slate-200 rounded-xl p-6 hover:border-slate-300 hover:shadow-sm transition-all ";
-          if (project.featured === true) {
-            cardClass = cardClass + "sm:col-span-2 bg-slate-50";
-          }
-
-          let CategoryIcon = CATEGORY_ICONS[project.category];
-          if (CategoryIcon === undefined) {
-            CategoryIcon = Code2;
-          }
-
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {projectsData.map((project) => {
           return (
-            <FadeInSection key={project.id}>
-              <div className={cardClass}>
-                <div className="flex items-center gap-2 mb-2">
-                  <CategoryIcon className="w-4 h-4 text-blue-600" />
-                  <h3 className="font-semibold text-slate-800">{project.name}</h3>
-                </div>
-                <p className="text-sm text-slate-500 leading-relaxed mb-4">
-                  {project.description}
-                </p>
+            <motion.a
+              key={project.id}
+              href={project.link}
+              target="_blank"
+              rel="noreferrer"
+              whileHover={{ y: -8, scale: 1.02 }}
+              transition={{ duration: 0.3 }}
+              className="block p-6 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-blue-500 dark:hover:border-blue-500 transition-colors duration-300"
+            >
+              <h3 className="text-lg font-semibold text-slate-900 dark:text-white mb-3">
+                {project.title}
+              </h3>
 
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {project.tags.map((tag) => (
+              <ul className="text-slate-600 dark:text-slate-400 text-sm space-y-2 mb-4">
+                {project.points.map((point, pointIndex) => {
+                  return (
+                    <li key={pointIndex} className="flex gap-2">
+                      <span className="text-blue-500 dark:text-blue-400">›</span>
+                      <span>{point}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+
+              <div className="flex flex-wrap gap-2">
+                {project.tech.map((tech, techIndex) => {
+                  return (
                     <span
-                      key={tag}
-                      className="text-xs bg-white border border-slate-200 text-slate-500 rounded-full px-2.5 py-1"
+                      key={techIndex}
+                      className="text-xs px-3 py-1 bg-slate-100 dark:bg-slate-800 text-blue-600 dark:text-blue-400 rounded-full border border-slate-200 dark:border-slate-700"
                     >
-                      {tag}
+                      {tech}
                     </span>
-                  ))}
-                </div>
-
-                <div className="flex items-center gap-4">
-                  {project.liveUrl !== null && (
-                    <a href={project.liveUrl} className="flex items-center gap-1.5 text-sm text-blue-600 hover:text-blue-700 font-medium">
-                        <ExternalLink className="w-3.5 h-3.5" />
-                        Live demo
-                    </a>
-                    )}
-                    {project.codeUrl !== null && (
-                    <a href={project.codeUrl} className="flex items-center gap-1.5 text-sm text-slate-500 hover:text-slate-700 font-medium">
-                        <SiGithub className="w-3.5 h-3.5" />
-                        Code
-                    </a>
-                    )}
-                </div>
+                  );
+                })}
               </div>
-            </FadeInSection>
+            </motion.a>
           );
         })}
       </div>
     </section>
   );
 }
+
+export default Projects;

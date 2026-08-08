@@ -1,35 +1,49 @@
-import { Mail } from "lucide-react";
-import { FaLinkedin } from "react-icons/fa";
-import { PERSONAL_INFO } from "../data/content";
-import FadeInSection from "./FadeInSection";
+import { motion } from "framer-motion";
+import { contactData } from "../data/content.js";
 
-export default function Contact() {
+function Contact() {
   return (
-    <section id="contact" className="max-w-5xl mx-auto px-6 py-20 border-t border-slate-100">
-      <FadeInSection>
-        <p className="text-sm font-medium text-blue-600 mb-2">Contact</p>
-        <h2 className="text-2xl font-semibold text-slate-900 mb-4">Let's talk</h2>
-        <p className="text-slate-500 max-w-xl mb-6">
-          I'm currently looking for full-stack or backend software engineering roles.
-          Feel free to reach out.
-        </p>
-        <div className="flex flex-wrap gap-3">
-          <a
-            href={"mailto:" + PERSONAL_INFO.email}
-            className="flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white px-5 py-2.5 rounded-lg text-sm font-medium transition-colors"
-          >
-            <Mail className="w-4 h-4" />
-            {PERSONAL_INFO.email}
-          </a>
-          <a
-            href={PERSONAL_INFO.linkedinUrl}
-            className="flex items-center gap-2 border border-slate-200 hover:bg-slate-50 text-slate-700 px-5 py-2.5 rounded-lg text-sm font-medium transition-colors"
-          >
-            <FaLinkedin className="w-4 h-4" />
-            LinkedIn
-          </a>
-        </div>
-      </FadeInSection>
+    <section id="contact" className="px-8 md:px-20 py-24 text-center">
+      <motion.h2
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 0.6 }}
+        className="text-3xl font-bold text-slate-900 dark:text-white mb-4"
+      >
+        Let's Connect
+      </motion.h2>
+
+      <p className="text-slate-600 dark:text-slate-400 mb-8">
+        I'm currently looking for new opportunities — feel free to reach out.
+      </p>
+
+      <div className="flex justify-center gap-6">
+        <a
+          href={`mailto:${contactData.email}`}
+          className="px-6 py-3 bg-blue-500 hover:bg-blue-600 rounded-lg text-white transition-colors duration-300"
+        >
+          Email Me
+        </a>
+        <a
+          href={contactData.github}
+          target="_blank"
+          rel="noreferrer"
+          className="px-6 py-3 bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-900 dark:text-white rounded-lg transition-colors duration-300"
+        >
+          GitHub
+        </a>
+        <a
+          href={contactData.linkedin}
+          target="_blank"
+          rel="noreferrer"
+          className="px-6 py-3 bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-900 dark:text-white rounded-lg transition-colors duration-300"
+        >
+          LinkedIn
+        </a>
+      </div>
     </section>
   );
 }
+
+export default Contact;
