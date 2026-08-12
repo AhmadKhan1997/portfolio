@@ -31,7 +31,7 @@ export const experienceData = [
     id: 1,
     role: "Project Mangement Intern (Technical)",
     company: "QuickDesk",
-    duration: "Jul 2024 - Aug 2025",
+    duration: "Dec 2022 - Mar 2023",
     points: [
       "Built an automation pipeline using the Clockify API, Google Apps Script, and Zapier, eliminating manual time-tracking reporting for a 6-person Business Development team.",
       "Built and Delivered system integration for 5 WhatsApp chatbots, using Twilio for live agent chat handoff, along with Zapier and ActiveCampaign for automation, gathering requirements directly from business stakeholders and translating them into technical specifications via Jira.",
@@ -42,7 +42,7 @@ export const experienceData = [
     id: 3,
     role: "IT Engineer & Web Developer",
     company: "United Global Shipping",
-    duration: "Jul 2024 - Aug 2025",
+    duration: "Aug 2019 - Aug 2022",
     points: [
       "Designed and built an internal logistics and sales management platform used daily by around 50 staff across United Global Shipping and its partner company, with multi-tenant data isolation and role-based data visibility ensuring each company only accessed its own data.",
       "Used jQuery to asynchronously render filtered analytical datasets, and Chart.js for visualizations supporting business reporting and revenue trend analysis.",
