@@ -80,16 +80,7 @@ function Hero() {
           {heroData.tagline}
         </motion.p>
 
-        <motion.a
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.8 }}
-            href="/cv.pdf"
-            download="Muhammad_Ahmad_Khan_CV.pdf"
-            className="mt-8 px-6 py-3 bg-blue-500 hover:bg-blue-600 rounded-lg text-white font-medium transition-colors duration-300 inline-flex items-center gap-2"
-            >
-            Download CV
-        </motion.a>
+
       </div>
 
       <motion.div
